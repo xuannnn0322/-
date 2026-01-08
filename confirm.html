@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>訂單確認｜密密一鍋</title>
+<style>
+*{box-sizing:border-box;font-family:"Noto Sans TC",Arial}
+body{margin:0;background:#fffdf6;color:#4a3f1f}
+
+.container{
+  max-width:700px;
+  margin:60px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 8px 22px rgba(0,0,0,.08)
+}
+h1{text-align:center}
+
+ul{padding-left:20px}
+.total{font-weight:bold;margin-top:20px}
+
+button{
+  margin-top:30px;
+  width:100%;
+  background:#e0c25a;
+  border:none;
+  padding:14px;
+  font-size:18px;
+  border-radius:30px;
+  cursor:pointer
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🧾 訂單確認</h1>
+
+  <ul id="orderList"></ul>
+
+  <div class="total">總金額：$<span id="total"></span></div>
+
+  <button onclick="submitOrder()">送出訂單</button>
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+const total = localStorage.getItem('total') || 0;
+
+const list = document.getElementById('orderList');
+cart.forEach(item=>{
+  const li = document.createElement('li');
+  li.textContent = `${item.name} $${item.price}`;
+  list.appendChild(li);
+});
+
+document.getElementById('total').textContent = total;
+
+function submitOrder(){
+  alert('訂單已送出，感謝您的訂購！');
+  localStorage.clear();
+  location.href = 'order_complete.html';
+}
+</script>
+
+</body>
+</html>

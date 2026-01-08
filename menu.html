@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>菜單｜密密一鍋</title>
+<style>
+*{box-sizing:border-box;font-family:"Noto Sans TC",Arial}
+body{margin:0;background:#fffdf6;color:#4a3f1f}
+
+.navbar{
+  background:#f3e3a2;
+  padding:14px 28px;
+  font-weight:bold
+}
+
+.container{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:3fr 1.2fr;
+  gap:30px
+}
+
+h2{margin-top:40px}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px
+}
+.item{
+  background:#fff;
+  padding:16px;
+  border-radius:14px;
+  box-shadow:0 6px 16px rgba(0,0,0,.08)
+}
+.price{font-weight:bold;margin:8px 0}
+.item button{
+  background:#e0c25a;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer
+}
+
+/* 購物車 */
+.cart{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 6px 16px rgba(0,0,0,.08);
+  position:sticky;
+  top:20px
+}
+.cart ul{padding-left:18px}
+.cart-total{font-weight:bold;margin-top:12px}
+.cart button{
+  width:100%;
+  margin-top:16px;
+  background:#cfae3a;
+  border:none;
+  padding:12px;
+  border-radius:24px;
+  font-size:16px;
+  cursor:pointer
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">密密一鍋｜線上點餐</div>
+
+<div class="container">
+
+<!-- 左：菜單 -->
+<div>
+
+<h2>🍲 湯底</h2>
+<div class="menu">
+  <div class="item">
+    招牌麻辣鍋
+    <div class="price">$200</div>
+    <button onclick="addItem('招牌麻辣鍋',200)">加入訂單</button>
+  </div>
+  <div class="item">
+    鈣骨鍋
+    <div class="price">$170</div>
+    <button onclick="addItem('鈣骨鍋',170)">加入訂單</button>
+  </div>
+  <div class="item">
+      酸菜白肉鍋
+      <div class="price">$250</div>
+      <button onclick="addItem('酸菜白肉鍋',250)">加入訂單</button>
+    </div>
+</div>
+
+<h2>🥩 肉品</h2>
+<div class="menu">
+  <div class="item">
+    牛五花
+    <div class="price">$120</div>
+    <button onclick="addItem('牛五花',120)">加入訂單</button>
+  </div>
+  <div class="item">
+    梅花豬
+    <div class="price">$110</div>
+    <button onclick="addItem('梅花豬',110)">加入訂單</button>
+  </div>
+</div>
+
+<h2>🥬 火鍋料</h2>
+<div class="menu">
+  <div class="item">
+    魚板
+    <div class="price">$50</div>
+    <button onclick="addItem('魚板',50)">加入訂單</button>
+  </div>
+  <div class="item">
+    凍豆腐
+    <div class="price">$40</div>
+    <button onclick="addItem('凍豆腐',40)">加入訂單</button>
+  </div>
+</div>
+
+<h2>🥗 蔬菜</h2>
+<div class="menu">
+  <div class="item">
+    高麗菜
+    <div class="price">$40</div>
+    <button onclick="addItem('高麗菜',40)">加入訂單</button>
+  </div>
+  <div class="item">
+    金針菇
+    <div class="price">$40</div>
+    <button onclick="addItem('金針菇',40)">加入訂單</button>
+  </div>
+</div>
+
+</div>
+
+<!-- 右：購物車 -->
+<div class="cart">
+  <h3>🛒 購物車</h3>
+  <ul id="cartList"></ul>
+  <div class="cart-total">總金額：$<span id="total">0</span></div>
+  <button onclick="goConfirm()">前往確認訂單</button>
+</div>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addItem(name, price){
+  cart.push({name, price});
+  total += price;
+  renderCart();
+}
+
+function renderCart(){
+  const list = document.getElementById('cartList');
+  list.innerHTML = '';
+  cart.forEach(item=>{
+    const li = document.createElement('li');
+    li.textContent = `${item.name} $${item.price}`;
+    list.appendChild(li);
+  });
+  document.getElementById('total').textContent = total;
+}
+
+function goConfirm(){
+  localStorage.setItem('cart', JSON.stringify(cart));
+  localStorage.setItem('total', total);
+  location.href = 'confirm.html';
+}
+</script>
+
+</body>
+</html>

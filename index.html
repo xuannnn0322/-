@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>密密一鍋線上點餐系統</title>
+  <style>
+    *{box-sizing:border-box;font-family:"Noto Sans TC",Arial,sans-serif}
+    body{margin:0;background:#fffdf6;color:#4a3f1f}
+
+    /* ===== Navbar ===== */
+    .navbar{
+      background:#f3e3a2;
+      padding:14px 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #e6d58c
+    }
+    .brand{font-weight:bold;font-size:18px}
+    .nav a{margin-left:20px;text-decoration:none;color:#4a3f1f;font-weight:500}
+
+    /* ===== Hero ===== */
+    .hero{
+      max-width:1200px;
+      margin:60px auto 40px;
+      padding:0 24px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px
+    }
+    .hero-left h1{font-size:40px;margin-bottom:20px}
+    .hero-left p{font-size:18px;line-height:1.9}
+
+    .info-box{
+      background:#fff;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08)
+    }
+    .info-box h3{margin-top:0;margin-bottom:16px}
+    .info-item{margin-bottom:10px}
+
+    /* ===== Section ===== */
+    .section{max-width:1000px;margin:60px auto;padding:0 24px}
+    .section h2{text-align:center;margin-bottom:30px}
+
+    /* ===== Member Table ===== */
+    .member-table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,.06)
+    }
+    .member-table thead{background:#f3e3a2}
+    .member-table th,.member-table td{padding:14px;text-align:center}
+    .member-table tbody tr:nth-child(even){background:#fff9dc}
+
+    /* ===== Button ===== */
+    .action{text-align:center;margin:50px 0}
+    .btn{
+      background:#e0c25a;
+      color:#4a3f1f;
+      border:none;
+      padding:14px 36px;
+      font-size:18px;
+      border-radius:30px;
+      cursor:pointer
+    }
+    .btn:hover{opacity:.9}
+
+    footer{text-align:center;padding:24px;color:#7a6a3a;font-size:14px}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1>密密一鍋</h1>
+      <p>
+        歡迎使用密密一鍋線上點餐系統，
+        您可於營業時間內預先點餐，
+        節省現場等待時間。
+      </p>
+    </div>
+
+    <div class="info-box">
+      <h3>📍 店家資訊</h3>
+      <div class="info-item">🕒 營業時間：每日 11:30 – 00:00</div>
+      <div class="info-item">📌 地址：臺南市中西區府前路一段245號</div>
+      <div class="info-item">☎ 電話：06-2156567</div>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section class="section">
+    <h2>組員名單</h2>
+    <table class="member-table">
+      <thead>
+        <tr>
+	  <th>班級</th>
+          <th>姓名</th>
+          <th>學號</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>電商三甲</td><td>張語庭</td><td>4B255019</td></tr>
+        <tr><td>電商三甲</td><td>黃喻暄</td><td>4B255020</td></tr>
+        <tr><td>電商三甲</td><td>陳毓宸</td><td>4B255029</td></tr>
+        <tr><td>電商三甲</td><td>盧翊綺</td><td>4B255030</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="action">
+    <a href="login.html">
+      <button class="btn">繼續 →</button>
+    </a>
+  </div>
+  
+
+  <footer>
+    © 密密一鍋線上點餐系統
+  </footer>
+
+</body>
+</html>

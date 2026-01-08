@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登入｜密密一鍋</title>
+  <style>
+    *{box-sizing:border-box;font-family:"Noto Sans TC",Arial,sans-serif}
+    body{margin:0;background:#fffdf6;color:#4a3f1f}
+
+    .navbar{
+      background:#f3e3a2;
+      padding:14px 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center
+    }
+
+    .hero{text-align:center;margin:50px 0}
+    .login-card{
+      max-width:420px;
+      margin:0 auto;
+      background:#fff;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,.08)
+    }
+    .field{margin-bottom:16px}
+    label{display:block;margin-bottom:6px}
+    input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #d8c97a
+    }
+
+    .btn{
+      width:100%;
+      background:#e0c25a;
+      border:none;
+      padding:14px;
+      font-size:18px;
+      border-radius:30px;
+      cursor:pointer;
+      opacity:.5
+    }
+    .btn.enabled{opacity:1}
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <strong>密密一鍋線上點餐系統</strong>
+</div>
+
+<div class="hero">
+  <h1>使用者登入</h1>
+  <p>請先登入 Gmail 並輸入電話號碼</p>
+</div>
+
+<div class="login-card">
+  <div class="field">
+    <label>Gmail</label>
+    <input type="email" id="email" placeholder="example@gmail.com">
+  </div>
+  <div class="field">
+    <label>電話</label>
+    <input type="tel" id="phone" placeholder="09xxxxxxxx">
+  </div>
+  <button id="btn" class="btn" disabled>開始點餐 →</button>
+</div>
+
+<script>
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  const btn = document.getElementById('btn');
+
+  function check(){
+    if(email.value.endsWith('@gmail.com') && phone.value.length >= 10){
+      btn.disabled = false;
+      btn.classList.add('enabled');
+    }else{
+      btn.disabled = true;
+      btn.classList.remove('enabled');
+    }
+  }
+
+  email.addEventListener('input', check);
+  phone.addEventListener('input', check);
+
+  btn.onclick = () => {
+    alert('登入成功！');
+    window.location.href = 'menu.html';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>訂單付款｜密密一鍋</title>
+  <style>
+    body { font-family: "Noto Sans TC", Arial, sans-serif; background:#fffdf6; color:#4a3f1f; padding:20px; }
+    .card { background:#fff; padding:20px; border-radius:18px; box-shadow:0 8px 22px rgba(0,0,0,.08); max-width:500px; margin:auto; }
+    h2 { text-align:center; }
+    .field { margin-bottom:16px; }
+    label { display:block; margin-bottom:6px; }
+    select, input[type="radio"] { padding:10px; border-radius:8px; border:1px solid #d8c97a; width:100%; }
+    .btn { background:#e0c25a; border:none; padding:14px; font-size:18px; border-radius:30px; cursor:pointer; width:100%; margin-top:20px; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>選擇付款方式</h2>
+  <div class="field">
+    <label>付款方式</label>
+    <input type="radio" id="online" name="payment" value="線上付款">
+    <label for="online">線上付款</label><br>
+    <input type="radio" id="onsite" name="payment" value="現場付款">
+    <label for="onsite">現場付款</label>
+  </div>
+  <button class="btn" id="payBtn">確認付款</button>
+</div>
+
+<script>
+  const payBtn = document.getElementById('payBtn');
+
+  payBtn.onclick = () => {
+    const selected = document.querySelector('input[name="payment"]:checked');
+    if(selected.value === '線上付款'){
+         // 模擬 LINE Pay 完成後回到訂單完成頁
+         alert('即將跳轉至 LINE Pay 付款，完成後會回到訂單完成頁');
+         localStorage.clear(); // 清空購物車
+         
+         // 實際整合時，LINE Pay API 需設定 returnUrl=order_complete.html
+         window.open('https://pay.line.me/portal?returnUrl=order_complete.html', '_blank');
+         
+       }  else {
+      // 現場付款流程
+      alert('請於現場付款，感謝您的訂購！');
+          localStorage.clear(); // 清空購物車
+          window.location.href = 'ok.html';
+        }
+  }
+</script>
+
+</body>
+</html>
